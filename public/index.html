@@ -498,5 +498,12 @@
   });
 })();
 </script>
+<audio id="bg-song" src="song.mp3" loop preload="auto"></audio>
+<script>
+(function(){var a=document.getElementById('bg-song');var started=false;
+function start(){if(started)return;started=true;a.play().catch(function(){started=false;});}
+['pointerdown','touchstart','click','scroll','keydown'].forEach(function(ev){window.addEventListener(ev,start,{passive:true});});
+})();
+</script>
 </body>
 </html>
