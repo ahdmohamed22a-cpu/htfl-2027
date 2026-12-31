@@ -499,10 +499,14 @@
 })();
 </script>
 <audio id="bg-song" src="song.mp3" loop preload="auto"></audio>
+<button id="song-btn" style="position:fixed;bottom:18px;inset-inline-end:18px;z-index:9999;background:#e91e63;color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:17px;font-family:inherit;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer">🎵 شغّل الأغنية</button>
 <script>
-(function(){var a=document.getElementById('bg-song');var started=false;
-function start(){if(started)return;started=true;a.play().catch(function(){started=false;});}
-['pointerdown','touchstart','click','scroll','keydown'].forEach(function(ev){window.addEventListener(ev,start,{passive:true});});
+(function(){var a=document.getElementById('bg-song');var b=document.getElementById('song-btn');
+function toggle(){if(a.paused){a.play().then(function(){b.textContent='⏸ وقّف الأغنية';}).catch(function(){});}else{a.pause();b.textContent='🎵 شغّل الأغنية';}}
+b.addEventListener('click',function(e){e.stopPropagation();toggle();});
+var started=false;
+function start(){if(started||!a.paused)return;started=true;a.play().then(function(){b.textContent='⏸ وقّف الأغنية';}).catch(function(){started=false;});}
+['pointerdown','touchstart'].forEach(function(ev){window.addEventListener(ev,start,{passive:true});});
 })();
 </script>
 </body>
